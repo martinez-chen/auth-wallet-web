@@ -423,7 +423,7 @@
   max-width: 1400px;
 }
 
-/* 左右分欄布局 */
+/* 左右分欄布局 - 平分空間 */
 .credential-split-view {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -437,6 +437,8 @@
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+  text-align: left;
 }
 
 .credential-left h3,
@@ -447,6 +449,7 @@
   color: #213547;
   border-bottom: 2px solid #646cff;
   padding-bottom: 0.5rem;
+  text-align: left;
 }
 
 .credential-right h4 {
@@ -455,6 +458,7 @@
   font-size: 1rem;
   color: #555;
   font-weight: 600;
+  text-align: left;
 }
 
 .credential-right h4:first-of-type {
@@ -507,11 +511,13 @@
   border-radius: 6px;
   font-family: 'Courier New', monospace;
   font-size: 0.85rem;
-  overflow-x: auto;
   margin: 0;
   color: #213547;
   max-height: 250px;
+  overflow-x: auto;
   overflow-y: auto;
+  white-space: pre;
+  text-align: left;
 }
 
 /* Signature 顯示 */

@@ -62,8 +62,8 @@ function IssuerCredentials({ onBack }) {
   }
 
   const handleRevoke = async () => {
-    if (!credential?.transactionId) {
-      alert('沒有可註銷的憑證')
+    if (!credential?.decoded?.payload?.jti) {
+      alert('無法取得憑證 ID')
       return
     }
 
@@ -74,8 +74,16 @@ function IssuerCredentials({ onBack }) {
     setLoading(true)
 
     try {
-      // 使用 transactionId 作為憑證 ID
-      const data = await revokeCredentials([credential.transactionId])
+      // 從 jti 中提取 credential ID
+      // jti 格式: "https://issuer-vc.wallet.gov.tw/api/credential/84de3da4-ffe2-4bb9-b402-1af021e1a731"
+      const jti = credential.decoded.payload.jti
+      const credentialId = jti.split('/credential/')[1]
+
+      if (!credentialId) {
+        throw new Error('無法解析憑證 ID')
+      }
+
+      await revokeCredentials([credentialId])
       alert(`成功註銷憑證`)
       // 清除顯示的憑證
       setCredential(null)
