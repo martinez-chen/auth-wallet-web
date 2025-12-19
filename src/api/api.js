@@ -101,8 +101,8 @@ export const revokeCredentials = async (credentialIds) => {
 
 // 生成認證連結
 export const generateVerifyLink = async () => {
-  const response = await fetch(`${API_BASE_URL}/api/verify/request`, {
-    method: 'POST',
+  const response = await fetch(`${API_BASE_URL}/api/verifier/qrcode`, {
+    method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     }
@@ -119,12 +119,13 @@ export const generateVerifyLink = async () => {
 }
 
 // 查詢驗證結果
-export const queryVerifyResult = async (txId) => {
-  const response = await fetch(`${API_BASE_URL}/api/verify/result?txId=${txId}`, {
-    method: 'GET',
+export const queryVerifyResult = async (transactionId) => {
+  const response = await fetch(`${API_BASE_URL}/api/verifier/result`, {
+    method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-    }
+    },
+    body: JSON.stringify({ transactionId })
   })
 
   if (!response.ok) {
