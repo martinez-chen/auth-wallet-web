@@ -1,7 +1,12 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { applyCard } from '../../api/api'
+import { useAppContext } from '../../contexts/AppContext'
 
-function IssuerApply({ onApplySuccess, onBack }) {
+function IssuerApply() {
+  const navigate = useNavigate()
+  const { setApiResponse } = useAppContext()
+
   const [formData, setFormData] = useState({
     name: '',
     employee_number: '',
@@ -23,7 +28,8 @@ function IssuerApply({ onApplySuccess, onBack }) {
 
     try {
       const data = await applyCard(formData)
-      onApplySuccess(data)
+      setApiResponse(data)
+      navigate('/issuer/apply-result')
     } catch (error) {
       console.error('API call failed:', error)
       alert(error.message || '申請失敗，請稍後再試')
@@ -83,7 +89,7 @@ function IssuerApply({ onApplySuccess, onBack }) {
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={onBack}
+            onClick={() => navigate('/issuer/menu')}
           >
             返回菜單
           </button>

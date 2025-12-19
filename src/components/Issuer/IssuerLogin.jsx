@@ -1,7 +1,12 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { login } from '../../api/api'
+import { useAppContext } from '../../contexts/AppContext'
 
-function IssuerLogin({ onLoginSuccess, onBack }) {
+function IssuerLogin() {
+  const navigate = useNavigate()
+  const { setUserInfo } = useAppContext()
+
   const [loginData, setLoginData] = useState({
     employee_number: '',
     password: ''
@@ -22,7 +27,8 @@ function IssuerLogin({ onLoginSuccess, onBack }) {
 
     try {
       const data = await login(loginData)
-      onLoginSuccess(data)
+      setUserInfo(data)
+      navigate('/issuer/menu')
     } catch (error) {
       console.error('Login failed:', error)
       alert(error.message || '登入失敗，請稍後再試')
@@ -70,7 +76,7 @@ function IssuerLogin({ onLoginSuccess, onBack }) {
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={onBack}
+            onClick={() => navigate('/')}
           >
             返回
           </button>

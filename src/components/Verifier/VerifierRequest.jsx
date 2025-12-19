@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAppContext } from '../../contexts/AppContext'
 
-function VerifierRequest({ verifyRequest, onBack }) {
+function VerifierRequest() {
+  const navigate = useNavigate()
+  const { verifyRequest } = useAppContext()
   const [timeRemaining, setTimeRemaining] = useState(300) // 5 分鐘 = 300 秒
   const [isExpired, setIsExpired] = useState(false)
 
@@ -117,7 +121,7 @@ function VerifierRequest({ verifyRequest, onBack }) {
         <div className="button-group">
           <button
             className="btn btn-secondary"
-            onClick={onBack}
+            onClick={() => navigate('/verifier/menu')}
           >
             返回菜單
           </button>

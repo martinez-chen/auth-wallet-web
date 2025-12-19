@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { queryVerifyResult } from '../../api/api'
 
-function VerifierQuery({ onBack }) {
+function VerifierQuery() {
+  const navigate = useNavigate()
   const [txId, setTxId] = useState('')
   const [verifyResult, setVerifyResult] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -64,7 +66,7 @@ function VerifierQuery({ onBack }) {
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={onBack}
+            onClick={() => navigate('/verifier/menu')}
           >
             返回菜單
           </button>
@@ -137,7 +139,7 @@ function VerifierQuery({ onBack }) {
             </button>
             <button
               className="btn btn-secondary"
-              onClick={onBack}
+              onClick={() => navigate('/verifier/menu')}
             >
               返回菜單
             </button>

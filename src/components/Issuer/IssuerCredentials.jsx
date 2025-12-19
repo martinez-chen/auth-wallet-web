@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { getCredentialByTransactionId, revokeCredentials } from '../../api/api'
 
-function IssuerCredentials({ onBack }) {
+function IssuerCredentials() {
+  const navigate = useNavigate()
   const [transactionId, setTransactionId] = useState('')
   const [credential, setCredential] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -127,7 +129,7 @@ function IssuerCredentials({ onBack }) {
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={onBack}
+              onClick={() => navigate('/issuer/menu')}
             >
               返回菜單
             </button>
@@ -239,7 +241,7 @@ function IssuerCredentials({ onBack }) {
             </button>
             <button
               className="btn btn-secondary"
-              onClick={onBack}
+              onClick={() => navigate('/issuer/menu')}
             >
               返回菜單
             </button>

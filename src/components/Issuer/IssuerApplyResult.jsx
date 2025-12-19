@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAppContext } from '../../contexts/AppContext'
 
-function IssuerApplyResult({ apiResponse, onBack }) {
+function IssuerApplyResult() {
+  const navigate = useNavigate()
+  const { apiResponse } = useAppContext()
   const [timeRemaining, setTimeRemaining] = useState(300) // 5 分鐘 = 300 秒
   const [isExpired, setIsExpired] = useState(false)
 
@@ -83,7 +87,7 @@ function IssuerApplyResult({ apiResponse, onBack }) {
           )}
           <button
             className="btn btn-secondary"
-            onClick={onBack}
+            onClick={() => navigate('/issuer/menu')}
           >
             返回菜單
           </button>

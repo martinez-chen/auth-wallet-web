@@ -1,7 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { generateVerifyLink } from '../../api/api'
+import { useAppContext } from '../../contexts/AppContext'
 
-function VerifierMenu({ onNavigate, onBack, onVerifyLinkGenerated }) {
+function VerifierMenu() {
+  const navigate = useNavigate()
+  const { setVerifyRequest } = useAppContext()
   const [loading, setLoading] = useState(false)
 
   const handleGenerateVerifyLink = async () => {
@@ -9,7 +13,8 @@ function VerifierMenu({ onNavigate, onBack, onVerifyLinkGenerated }) {
 
     try {
       const data = await generateVerifyLink()
-      onVerifyLinkGenerated(data)
+      setVerifyRequest(data)
+      navigate('/verifier/request')
     } catch (error) {
       console.error('Generate verify link failed:', error)
       alert(error.message || '生成認證連結失敗，請稍後再試')
@@ -31,13 +36,13 @@ function VerifierMenu({ onNavigate, onBack, onVerifyLinkGenerated }) {
         </button>
         <button
           className="btn btn-primary btn-large"
-          onClick={() => onNavigate('verifier-query')}
+          onClick={() => navigate('/verifier/query')}
         >
           查詢驗證結果
         </button>
         <button
           className="btn btn-secondary btn-large"
-          onClick={onBack}
+          onClick={() => navigate('/')}
         >
           返回首頁
         </button>
